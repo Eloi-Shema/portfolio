@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { SUSE_Mono } from "next/font/google";
+import { IBM_Plex_Mono, VT323 } from "next/font/google";
+import CrtShell from "@/components/CrtShell";
 import "./globals.css";
 
-const suse = SUSE_Mono({
-  variable: "--font-suse-sans",
+const plex = IBM_Plex_Mono({
+  variable: "--font-plex",
   subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
+const vt323 = VT323({
+  variable: "--font-vt323",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const BASE_URL = "https://eloishema.dev";
@@ -96,8 +104,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${suse.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${plex.variable} ${vt323.variable} antialiased`}>
+      <head>
+        <noscript>
+          <style>{".crt-screen{visibility:visible!important}"}</style>
+        </noscript>
+      </head>
+      <body>
+        <CrtShell>{children}</CrtShell>
+      </body>
     </html>
   );
 }

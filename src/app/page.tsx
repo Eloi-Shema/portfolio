@@ -35,11 +35,9 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main>
-        <HeroSection />
-        <ProjectsSection />
-        <ContactSection />
-      </main>
+      <HeroSection />
+      <ProjectsSection />
+      <ContactSection />
     </>
   );
 }
