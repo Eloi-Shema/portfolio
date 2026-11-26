@@ -17,7 +17,9 @@ export default function ContactSection() {
               <a
                 href={href}
                 className="crt-link"
-                {...(href.startsWith("mailto") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                {...(href.startsWith("mailto")
+                  ? {}
+                  : { target: "_blank", rel: "noopener noreferrer" })}
               >
                 {display}
               </a>
@@ -26,7 +28,7 @@ export default function ContactSection() {
         })}
       </ul>
       <p className="mt-16 pb-4 text-sm text-dim">
-        eloishema.dev &copy; {new Date().getFullYear()} &bull; Kigali, Rwanda
+        eloishema.dev &copy; {new Date().getFullYear()} &bull;
       </p>
     </section>
   );

@@ -5,7 +5,7 @@ import { useScreenOn } from "./ScreenContext";
 
 const NAME = "Eloi Shema";
 const BRIEF =
-  "Full-stack developer in Kigali, Rwanda. I build nice looking, performant and reliable web apps, from the database to the last pixel.";
+  "A full-stack Web developer. I build nice looking, performant and reliable web apps, from the database to the last pixel.";
 const TOTAL = NAME.length + BRIEF.length;
 
 let introPlayed = false;
