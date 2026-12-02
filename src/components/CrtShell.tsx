@@ -3,12 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ScreenOnContext } from "./ScreenContext";
+import Image from "next/image";
+import logo from "../app/icon.png";
 
-/**
- * The CRT monitor. Lives in the root layout so it is not remounted when the
- * visitor moves between pages: the power-on plays once per full page load.
- * Below 768px the frame disappears (see globals.css) and only the colors stay.
- */
 export default function CrtShell({ children }: { children: React.ReactNode }) {
   const [on, setOn] = useState(false);
   const monitorRef = useRef<HTMLDivElement>(null);
@@ -53,7 +50,8 @@ export default function CrtShell({ children }: { children: React.ReactNode }) {
       const screen = screenRef.current;
       if (!screen || e.ctrlKey) return; // ctrl + wheel is browser zoom
       if (e.target instanceof Node && screen.contains(e.target)) return; // the screen scrolls itself
-      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? screen.clientHeight : 1;
+      const unit =
+        e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? screen.clientHeight : 1;
       screen.scrollBy({ top: e.deltaY * unit });
     };
     monitor.addEventListener("wheel", onWheel, { passive: true });
@@ -70,7 +68,16 @@ export default function CrtShell({ children }: { children: React.ReactNode }) {
           <div className="crt-glass" aria-hidden="true" />
         </div>
         <div className="crt-chin" aria-hidden="true">
-          <span className="crt-brand">eloishema.dev</span>
+          <div className="flex gap-2 items-center">
+            <Image
+              className=""
+              src={logo}
+              alt="eloishema.dev"
+              width={32}
+              height={32}
+            />
+            <span className="crt-brand">eloishema.dev</span>
+          </div>
           <div className="crt-controls">
             <span className="crt-btn" />
             <span className="crt-btn" />
